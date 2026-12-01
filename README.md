@@ -93,6 +93,10 @@ Key settings:
 - [`etc/config/dhcp`](etc/config/dhcp) — UCI configuration template for dnsmasq and odhcpd.
 - [`etc/config/firewall`](etc/config/firewall) — UCI configuration template for firewall redirects and leak blocking.
 - [`etc/config/https-dns-proxy`](etc/config/https-dns-proxy) — UCI configuration template for DoH proxy instances.
+- [`etc/config/network`](etc/config/network), [`etc/config/wireless`](etc/config/wireless), [`etc/config/system`](etc/config/system), [`etc/config/dropbear`](etc/config/dropbear), [`etc/config/upnpd`](etc/config/upnpd) — Other router configs (credentials, SSIDs and identifiers redacted).
+- [`etc/rc.local`](etc/rc.local) — Boot hook that runs `irq-rps-tune.sh` and `auto-doh-sync.sh`.
+- [`etc/sysctl.conf`](etc/sysctl.conf), [`etc/sysctl.d/12-tcp-bbr.conf`](etc/sysctl.d/12-tcp-bbr.conf), [`etc/modules.d/tcp-bbr`](etc/modules.d/tcp-bbr) — Kernel tuning and TCP BBR.
+- [`etc/apk/world`](etc/apk/world) — Installed package list, for rebuilding the router after a reset.
 - [`setup.sh`](setup.sh) — One-command installation, validation, and deployment script.
 
 ## Development & Verification

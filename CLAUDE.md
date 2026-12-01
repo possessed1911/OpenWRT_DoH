@@ -62,6 +62,10 @@ Data flows from client port 53 through fw4 DNAT redirects into device-specific `
 - `etc/config/dhcp` - UCI config for main dnsmasq, forwarders, and odhcpd
 - `etc/config/firewall` - UCI fw4 redirect and leak-prevention rules
 - `etc/config/https-dns-proxy` - UCI config for per-client DoH upstream proxies
+- `etc/config/{network,wireless,system,dropbear,upnpd}` - Other router configs (secrets/SSIDs/identifiers redacted)
+- `etc/rc.local` - Boot hook: runs `irq-rps-tune.sh` and `auto-doh-sync.sh`
+- `etc/sysctl.conf`, `etc/sysctl.d/12-tcp-bbr.conf`, `etc/modules.d/tcp-bbr` - Kernel tuning / TCP BBR
+- `etc/apk/world` - Installed package list (rebuild after reset)
 - `etc/irq-rps-tune.sh` - Network IRQ CPU affinity tuning script
 
 ## Configuration

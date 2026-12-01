@@ -1,0 +1,29 @@
+
+config upnpd 'config'
+	option enabled '0'
+	option download '125000'
+	option upload '62500'
+	option internal_iface 'lan'
+	option port '5000'
+	option upnp_lease_file '/var/run/miniupnpd.leases'
+	option igdv1 '1'
+	option use_stun '1'
+	option stun_host 'stun.cloudflare.com'
+	option stun_port '3478'
+	option uuid '00000000-0000-0000-0000-000000000000'
+	option ext_perform_stun 'allow-filtered'
+
+config perm_rule
+	option action 'allow'
+	option ext_ports '1024-65535'
+	option int_addr '0.0.0.0/0'
+	option int_ports '1024-65535'
+	option comment 'Allow high ports'
+
+config perm_rule
+	option action 'deny'
+	option ext_ports '0-65535'
+	option int_addr '0.0.0.0/0'
+	option int_ports '0-65535'
+	option comment 'Default deny'
+

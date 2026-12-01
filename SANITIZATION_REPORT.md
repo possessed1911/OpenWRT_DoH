@@ -34,6 +34,7 @@ None. All critical findings identified in earlier audits (personal device and us
 - Private domain replaced with `adgh.example.com`.
 - AdGuard Home username and password replaced with `REDACTED`.
 - DHCP host names, MAC addresses and DUIDs replaced with generic or dummy values.
+- PPPoE username and password, Wi-Fi keys, Wi-Fi SSIDs, the router DUID and the UPnP UUID replaced with `REDACTED`, `SSID-*` or dummy values.
 - Firewall redirect names and per-device DoH paths replaced with generic names (the `home` path is kept).
 
 ## Recommendation
