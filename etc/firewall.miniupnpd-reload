@@ -1,0 +1,9 @@
+#!/bin/sh
+(
+    exec 9>/tmp/miniupnpd-fw4-reload.lock
+    flock -n 9 || exit 0
+    sleep 1
+    if /etc/init.d/miniupnpd enabled 2>/dev/null && pidof miniupnpd >/dev/null 2>&1; then
+        /etc/init.d/miniupnpd restart >/dev/null 2>&1 || true
+    fi
+) </dev/null >/dev/null 2>&1 &

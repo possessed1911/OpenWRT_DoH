@@ -5,5 +5,5 @@ config dropbear 'main'
 	option RootPasswordAuth 'on'
 	option Port '22'
 	option IdleTimeout '300'
-	option Interface 'lan'
+	option DirectInterface 'lan'
 

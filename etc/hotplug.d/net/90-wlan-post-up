@@ -1,0 +1,29 @@
+#!/bin/sh
+[ "$ACTION" = "add" ] || exit 0
+case "$DEVICENAME" in
+    phy*-ap*|wlan*) ;;
+    *) exit 0 ;;
+esac
+
+(
+    exec 9>/tmp/wlan-post-up.lock
+    flock -n 9 || exit 0
+    sleep 4
+    /etc/irq-rps-tune.sh >/dev/null 2>&1 || true
+    if /etc/init.d/firewall enabled 2>/dev/null; then
+        ft_out=$(nft list flowtable inet fw4 ft 2>/dev/null || true)
+        need_reload=0
+        for p in /sys/class/net/br-lan/brif/phy*-ap*; do
+            [ -e "$p" ] || continue
+            dev=$(basename "$p")
+            case "$ft_out" in
+                *"\"$dev\""*) ;;
+                *) need_reload=1; break ;;
+            esac
+        done
+        if [ "$need_reload" -eq 1 ]; then
+            logger -t wlan-post-up "Reloading fw4 to re-add bridged AP interface(s) to flowtable ft"
+            fw4 -q reload
+        fi
+    fi
+) </dev/null >/dev/null 2>&1 &

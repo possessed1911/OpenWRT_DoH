@@ -4,7 +4,6 @@ base-files=1718~981c978eff
 busybox
 ca-bundle
 cgi-io
-dnsmasq
 dnsmasq-full
 dropbear
 firewall4
@@ -134,3 +133,4 @@ usign
 !wpad-basic-mbedtls
 wpad-mbedtls
 zlib
+zram-swap

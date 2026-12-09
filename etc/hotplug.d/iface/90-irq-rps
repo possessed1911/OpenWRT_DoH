@@ -1,0 +1,13 @@
+#!/bin/sh
+[ "$ACTION" = "ifup" ] || exit 0
+case "$INTERFACE" in
+    wan|lan) ;;
+    *) exit 0 ;;
+esac
+
+(
+    exec 9>/tmp/irq-rps-ifup.lock
+    flock -n 9 || exit 0
+    sleep 2
+    /etc/irq-rps-tune.sh >/dev/null 2>&1 || true
+) </dev/null >/dev/null 2>&1 &

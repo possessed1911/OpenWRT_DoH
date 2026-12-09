@@ -1,0 +1,18 @@
+#!/bin/sh /etc/rc.common
+
+START=18
+
+boot() {
+    mkdir -p /tmp/doh
+    if [ ! -f /tmp/doh/main.servers ]; then
+        cat > /tmp/doh/main.servers << "SERVERS_EOF"
+server=127.0.0.1#5000
+server=127.0.0.1#5054
+SERVERS_EOF
+        chmod 644 /tmp/doh/main.servers
+    fi
+}
+
+start() {
+    boot
+}

@@ -7,11 +7,10 @@ config upnpd 'config'
 	option port '5000'
 	option upnp_lease_file '/var/run/miniupnpd.leases'
 	option igdv1 '1'
-	option use_stun '1'
+	option use_stun '0'
 	option stun_host 'stun.cloudflare.com'
 	option stun_port '3478'
 	option uuid '00000000-0000-0000-0000-000000000000'
-	option ext_perform_stun 'allow-filtered'
 
 config perm_rule
 	option action 'allow'

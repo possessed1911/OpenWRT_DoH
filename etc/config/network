@@ -6,9 +6,7 @@ config interface 'loopback'
 
 config globals 'globals'
 	option dhcp_default_duid '000400112233445566778899aabbccddeeff'
-	option packet_steering '2'
-	option steering_flows '128'
-	option multipath '0'
+	option packet_steering '0'
 
 config device
 	option name 'br-lan'
@@ -33,6 +31,7 @@ config interface 'wan'
 	option ipv6 'auto'
 	option norelease '1'
 	option keepalive '6 5'
+	option peerdns '0'
 
 config route 'multicast_lan'
 	option interface 'lan'
